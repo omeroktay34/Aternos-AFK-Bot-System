@@ -1,7 +1,6 @@
 const mineflayer = require('mineflayer')
 const express = require('express')
 
-// ----------------- Render uyumlu HTTP server -----------------
 const app = express()
 const port = process.env.PORT || 3000
 
@@ -13,12 +12,11 @@ app.listen(port, () => {
   console.log(`HTTP server running on port ${port}`)
 })
 
-// ----------------- Mineflayer bot -----------------
 function startBot() {
 
   const bot = mineflayer.createBot({
-    host: 'oneblockado.aternos.me',
-    port: 42233,
+    host: 'host-adresi',
+    port: "port",
     username: 'AFKBot',
     version: '1.21.1'
   })
@@ -30,14 +28,12 @@ function startBot() {
   bot.on('spawn', () => {
     console.log("Bot sunucuya girdi!")
 
-    // ----------------- Hareket ve rastgele eylemler -----------------
     setInterval(mainMovement, 7000)
     setInterval(randomJump, 5000)
     setInterval(randomLook, 4000)
     setInterval(randomAction, 20000)
     setInterval(stuckCheck, 8000)
 
-    // ----------------- Yeni item kontrolü -----------------
     let lastItemCount = bot.inventory.items().length
 
     setInterval(() => {
@@ -49,7 +45,6 @@ function startBot() {
     }, 10000)
   })
 
-  // ----------------- Hareket sistemi -----------------
   function mainMovement() {
     if (!walking) return
 
@@ -96,7 +91,6 @@ function startBot() {
     }
   }
 
-  // ----------------- Takılma kontrolü -----------------
   function stuckCheck() {
     if (!lastPos) {
       lastPos = bot.entity.position.clone()
@@ -136,7 +130,7 @@ function startBot() {
     lastPos = pos.clone()
   }
 
-  // ----------------- Chat komutları -----------------
+
   bot.on('chat', (username, message) => {
     if (username === bot.username) return
 
